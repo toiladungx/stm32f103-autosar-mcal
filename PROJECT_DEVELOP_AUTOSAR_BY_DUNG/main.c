@@ -1,21 +1,11 @@
-
 #include "com.h"
 
-
-
-
-main()
-
-{
-    Com_Init(nullptr);
+main(){
+    Com_Init();
     
-    Com_SendSignal()
+    uint8 torqueLimit = 200u;
+    Com_SendSignal(ComSig_Engine_TorqueLimit, &torqueLimit);
 
-    Com_TriggerIPDUSend()
-
-
-
-
+    /* Gửi I-PDU */
+    Com_TriggerIPDUSend(ComSig_Engine_Throttle);
 }
-
-

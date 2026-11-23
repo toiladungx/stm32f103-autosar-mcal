@@ -1,0 +1,37 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/01_com/static_code",
+                "${workspaceFolder}/02_pdur/static_code",
+                "${workspaceFolder}/common"
+                // "${workspaceFolder}/BSW/Common/include",
+                // "${workspaceFolder}/BSW/MCAL/Adc/include",
+                // "${workspaceFolder}/BSW/MCAL/Adc/config",
+                // "${workspaceFolder}/BSW/MCAL/Can/include",
+                // "${workspaceFolder}/BSW/MCAL/Can/config",
+                // "${workspaceFolder}/BSW/MCAL/Dio/include",
+                // "${workspaceFolder}/BSW/MCAL/Lin/include",
+                // "${workspaceFolder}/BSW/MCAL/Lin/config",
+                // "${workspaceFolder}/BSW/MCAL/Port/include",
+                // "${workspaceFolder}/BSW/MCAL/Port/config",
+                // "${workspaceFolder}/BSW/MCAL/Pwm/include",
+                // "${workspaceFolder}/BSW/MCAL/Pwm/config",
+                // "${workspaceFolder}/platform/spl/inc",
+                // "${workspaceFolder}/platform/bsp/cmsis"
+            ],
+            "defines": [
+                "STM32F10X_MD",
+                "USE_STDPERIPH_DRIVER",
+                "HSE_VALUE=8000000"
+            ],
+            "compilerPath": "C:/Program Files (x86)/Arm/GNU Toolchain mingw-w64-i686-arm-none-eabi/bin/arm-none-eabi-gcc.EXE",
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++14",
+            "intelliSenseMode": "windows-gcc-arm"
+        }
+    ],
+    "version": 4
+}
