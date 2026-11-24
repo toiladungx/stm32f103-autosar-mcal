@@ -4,11 +4,8 @@
 #include "PduR.h"
 #include <stddef.h>
 
-
-
 uint8 Com_TxPduBuf[COM_NUM_IPDUS][COM_PDU_LENGTH];
 uint8 Com_RxPduBuf[COM_NUM_IPDUS][COM_PDU_LENGTH];
-
 
 Std_ReturnType Com_SendSignal(Com_SignalIdType SignalId, const void* SignalDataPtr)
 {
@@ -219,14 +216,29 @@ Std_ReturnType Com_ReceiveSignal(Com_SignalIdType SignalId, void* SignalDataPtr)
                 *(boolean*)SignalDataPtr = FALSE;
             }
             break;
+
         case 4u:
+            uint8 value4 = Com_RxPduBuf[pduIndex][byteIndex];
+            value4 = (uint8)(value4 >> bitOffset);
+            value4 = (uint8)(value4 & 0x0F);
+            *(uint8*)SignalDataPtr = value4;
+            break;
 
         case 8u:
+            uint8 value8 = Com_RxPduBuf[pduIndex][byteIndex];
+            *(uint8*)SignalDataPtr = value8;
+            break;
 
         case 16u:
-
+            uint8 lowByte = Com_RxPduBuf[pduIndex][byteIndex];
+            uint8 highByte = Com_RxPduBuf[pduIndex][byteIndex + 1];
+            uint16 value16 = (uint16)(((uint16)highByte << 8) | lowByte);
+            *(uint16*)SignalDataPtr = value16;
+            break;
+            
         default:
             return COM_SERVICE_NOT_AVAILABLE;
     }
 
+    return E_OK;
 }
