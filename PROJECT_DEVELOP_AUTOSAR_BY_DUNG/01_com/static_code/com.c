@@ -26,12 +26,11 @@ Std_ReturnType Com_SendSignal(Com_SignalIdType SignalId, const void* SignalDataP
         return COM_SERVICE_NOT_AVAILABLE;
     }
  
-
-    for(uint8 signalIdx = 0; signalIdx < COM_NUM_SIGNALS; signalIdx++)
+    for(uint8 i = 0; i < COM_NUM_SIGNALS; i++)
     {
-        if(SignalId == signalList[signalIdx].signalId)
+        if(SignalId == signalList[i].signalId)
         {
-            signalConfigPtr = &signalList[signalIdx];
+            signalConfigPtr = &signalList[i];
             break;
         }
     }
@@ -41,22 +40,17 @@ Std_ReturnType Com_SendSignal(Com_SignalIdType SignalId, const void* SignalDataP
         return COM_SERVICE_NOT_AVAILABLE;
     }
 
-    for(uint8 ipduIdx = 0; ipduIdx < COM_NUM_IPDUS; ipduIdx++)
+    for(uint8 j = 0; j < COM_NUM_IPDUS; j++)
     {
-        if(signalConfigPtr->pduId == IPduList[ipduIdx].pduId)
+        if(signalConfigPtr->pduId == IPduList[j].pduId)
         {
-            pduConfigPtr = &IPduList[ipduIdx];
-            pduIndex = ipduIdx;
+            pduConfigPtr = &IPduList[j];
+            pduIndex = j;
             break;
         }
     }
 
     if(pduConfigPtr == NULL)
-    {
-        return COM_SERVICE_NOT_AVAILABLE;
-    }
-
-    if(pduConfigPtr->pduDirection != COM_PDU_DIR_SEND)
     {
         return COM_SERVICE_NOT_AVAILABLE;
     }
@@ -84,7 +78,7 @@ Std_ReturnType Com_SendSignal(Com_SignalIdType SignalId, const void* SignalDataP
                 return COM_SERVICE_NOT_AVAILABLE;
             }
             uint8 mask4 = (uint8)(0x0F << bitOffset);
-            uint8 clearedBuf = (uint8)(Com_TxPduBuf[pduIndex][byteIndex] & (uint8)~(mask4));
+            uint8 clearedBuf = (uint8)(Com_TxPduBuf[pduIndex][byteIndex] & (uint8)(~mask4));
             uint8 shiftedVal = (uint8)(value4 << bitOffset);
             Com_TxPduBuf[pduIndex][byteIndex] = (uint8)(clearedBuf | shiftedVal);
             break;
@@ -132,11 +126,6 @@ Std_ReturnType Com_TriggerIPDUSend (PduIdType PduId)
     }
 
     if(pduCfgPtr == NULL)
-    {
-        return COM_SERVICE_NOT_AVAILABLE;
-    }
-    
-    if(pduCfgPtr->pduDirection != COM_PDU_DIR_SEND)
     {
         return COM_SERVICE_NOT_AVAILABLE;
     }
