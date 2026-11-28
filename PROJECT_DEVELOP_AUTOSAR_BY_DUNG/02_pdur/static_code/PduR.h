@@ -32,3 +32,11 @@ void PduR_EnableRouting(PduR_RoutingPathGroupIdType id);
 void PduR_DisableRouting(PduR_RoutingPathGroupIdType id, boolean initialize);
 
 Std_ReturnType PduR_ComTransmit(PduIdType ComTxPduId, const PduInfoType* PduInfoPtr);
+
+void PduR_CanIfRxIndication(PduIdType CanIfRxPduId, const PduInfoType* PduInfoPtr);
+
+void PduR_CanIfTxConfirmation(PduIdType CanIfTxPduId);
+
+Std_ReturnType PduR_CanIfTriggerTransmit(PduIdType CanIfTxPduId, PduInfoType* PduInfoPtr);
+
+
