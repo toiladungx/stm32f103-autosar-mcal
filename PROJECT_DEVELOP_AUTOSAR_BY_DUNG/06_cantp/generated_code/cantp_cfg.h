@@ -9,7 +9,7 @@
 #define CanTpConf_CanTpTxNSdu_DiagTx 0
 #define CanTpConf_CanTpRxNSdu_DiagRx 0
 
-// Chu kỳ gọi CanTp_MainFunction (đơn vị: ms)
+// Chu kỳ gọi CanTp_MainFunction (ms)
 #define CANTP_MAIN_FUNCTION_PERIOD_MS 100u
 
 // Kích thước bộ đệm nội bộ cho mỗi kênh truyền/nhận (bytes)
