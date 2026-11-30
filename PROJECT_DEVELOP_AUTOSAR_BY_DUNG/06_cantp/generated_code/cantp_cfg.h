@@ -35,7 +35,7 @@ typedef struct
     PduIdType PduRRxSduId;        /* PDU ID đẩy dữ liệu lên PduR */
     uint16    N_Ar;               /* Timeout chờ xác nhận gửi xong FC từ CanIf (ms) */
     uint16    N_Br;               /* Thời gian chuẩn bị trước khi gửi FC (ms) */
-    uint16    N_Cr;               /* Timeout chờ nhận gói CF tiếp theo từ bên gửi (ms) */
+    uint16    N_Cr;               /* Timeout chờ nh ận gói CF tiếp theo từ bên gửi (ms) */
     uint8     BlockSize;          /* Số gói CF tối đa nhận liên tiếp trước khi cấp FC mới */
     uint8     STmin;              /* Thời gian nghỉ tối thiểu yêu cầu bên gửi giữa 2 CF (ms) */
 }CanTp_RxNSduCfgType;
