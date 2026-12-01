@@ -22,9 +22,9 @@ typedef struct
     PduIdType CanTpTxSduId;       /* ID của kênh TX trong CanTp (0, 1...) */
     PduIdType CanIfTxPduId;       /* PDU ID truyền xuống CanIf (SF, FF, CF) */
     PduIdType PduRTxSduId;        /* PDU ID báo xác nhận hoàn tất lên PduR */
-    uint16    N_As;               /* Timeout chờ xác nhận gửi frame từ CanIf (ms) */
+    uint16    N_As;               /* Timeout tối đa để bên gửi truyền một frame xuống CanIf (ms) */
     uint16    N_Bs;               /* Timeout chờ nhận Flow Control từ bên nhận (ms) */
-    uint16    N_Cs;               /* Timeout tối đa giữa 2 lần gửi CF liên tiếp (ms) */
+    uint16    N_Cs;               /* Timeout tối đa bên gửi chờ CanIf xác nhận truyền thành công một frame(ms) */
 }CanTp_TxNSduCfgType;
 
 // Cấu trúc cấu hình cho 1 kênh nhận (RX N-SDU)
@@ -33,9 +33,9 @@ typedef struct
     PduIdType CanTpRxSduId;       /* ID của kênh RX trong CanTp */
     PduIdType CanIfTxFcPduId;     /* PDU ID dùng để gửi Flow Control xuống CanIf */
     PduIdType PduRRxSduId;        /* PDU ID đẩy dữ liệu lên PduR */
-    uint16    N_Ar;               /* Timeout chờ xác nhận gửi xong FC từ CanIf (ms) */
-    uint16    N_Br;               /* Thời gian chuẩn bị trước khi gửi FC (ms) */
-    uint16    N_Cr;               /* Timeout chờ nh ận gói CF tiếp theo từ bên gửi (ms) */
+    uint16    N_Ar;               /* Thời gian tối đa để bên nhận xử lý và gửi Flow Control xuống CanIf (ms) */
+    uint16    N_Br;               /* Thời gian tối đa bên nhận chờ frame tiếp theo từ Sender. (ms) */
+    uint16    N_Cr;               /* Thời gian tối đa bên nhận chờ CAN Interface xác nhận truyền thành công Flow Control (ms) */
     uint8     BlockSize;          /* Số gói CF tối đa nhận liên tiếp trước khi cấp FC mới */
     uint8     STmin;              /* Thời gian nghỉ tối thiểu yêu cầu bên gửi giữa 2 CF (ms) */
 }CanTp_RxNSduCfgType;

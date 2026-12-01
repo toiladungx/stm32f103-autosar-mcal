@@ -41,7 +41,7 @@ Std_ReturnType CanTp_Transmit(PduIdType CanTpTxSduId, const PduInfoType* CanTpTx
     // Lưu thông tin data cần gửi
     txPtr->TotalLength = CanTpTxInfoPtr->SduLength;
     txPtr->SentLength = 0;
-    txPtr->SN = 1;
+    txPtr->SN = 1; //khởi tạo số SN cho gói tin tiếp theo
 
     // Copy data vào buffer
     if(txPtr->TotalLength <= CANTP_MAX_BUFFER_SIZE)
@@ -108,7 +108,7 @@ void CanTp_RxIndication(PduIdType CanTpRxPduId, const PduInfoType* CanTpRxPduPtr
     (void)CanTpRxPduId;
 
     //1. Kiểm tra thông số đầu vào
-    if((CanTp_Initialized == FALSE) || (CanTpRxPduPtr == NULL) || (CanTpRxPduPtr->SduLength == NULL) || (CanTpRxPduPtr->MetaDataPtr == NULL))
+    if((CanTp_Initialized == FALSE) || (CanTpRxPduPtr == NULL) || (CanTpRxPduPtr->SduLength == 0) || (CanTpRxPduPtr->MetaDataPtr == NULL))
     {
         return;
     }
@@ -248,7 +248,7 @@ void CanTp_RxIndication(PduIdType CanTpRxPduId, const PduInfoType* CanTpRxPduPtr
                     txPtr->STmin = CanTpRxPduPtr->SduDataPtr[2];
 
                     //Chuyển sang trạng thái ss gửi CF để CanTp_MainFunction xử lý
-                    txPtr->State = CANTP_RX_WAIT_CF;
+                    txPtr->State = CANTP_TX_SEND_CF;
                 }
                 else if(flowStatus == 0x01) //WAIT: Bên nhận đang bận, nạp lại timer đợi FC tiếp
                 {
@@ -276,7 +276,7 @@ void CanTp_TxConfirmation(PduIdType CanTpTxPduId)
 {
     (void)CanTpTxPduId;
     
-    if(CanTp_Initialized != FALSE)
+    if(CanTp_Initialized != TRUE)
     {
         return;
     }
