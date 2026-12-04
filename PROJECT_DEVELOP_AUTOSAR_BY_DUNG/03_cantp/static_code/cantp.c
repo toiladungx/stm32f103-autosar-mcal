@@ -40,8 +40,8 @@ Std_ReturnType CanTp_Transmit(PduIdType CanTpTxSduId, const PduInfoType* CanTpTx
 
     // Lưu thông tin data cần gửi
     txPtr->TotalLength = CanTpTxInfoPtr->SduLength;
-    txPtr->SentLength = 0;
-    txPtr->SN = 1; //khởi tạo số SN cho gói tin tiếp theo
+    txPtr->SentLength  = 0;
+    txPtr->SN          = 1;     //Khởi tạo số SN cho gói tin tiếp theo
 
     // Copy data vào buffer
     if(txPtr->TotalLength <= CANTP_MAX_BUFFER_SIZE)
@@ -51,7 +51,7 @@ Std_ReturnType CanTp_Transmit(PduIdType CanTpTxSduId, const PduInfoType* CanTpTx
         return E_NOT_OK;
     }
 
-    //Chuẩn bị gửi xuống canif
+    //Gửi data xuống CanIf
     PduInfoType CanIfTxInfo;
     uint8 canPayload[8];
     CanIfTxInfo.SduDataPtr = canPayload;
@@ -60,19 +60,12 @@ Std_ReturnType CanTp_Transmit(PduIdType CanTpTxSduId, const PduInfoType* CanTpTx
     {
         // Single Frame (SF): [PCI + Length] [data1] ... [dataN]
 
-        // byte 0 = pci + length
         canPayload[0] = (uint8)(0x00 | txPtr->TotalLength);
-
-        // copy data vào 7 byte tiếp theo
         memcpy(&canPayload[1], txPtr->TxBuffer, txPtr->TotalLength);
 
-        // độ dài frame = byte0 + data
         CanIfTxInfo.SduLength = 1 + txPtr->TotalLength;
 
-        // gửi frame xuống canif
         CanIf_Transmit(CanTp_TxSduCfg[CanTpTxSduId].CanIfTxPduId, &CanIfTxInfo);
-        
-        // báo lên tầng trên (pdur) đã gửi thành công
         PduR_CanTpTxConfirmation(CanTp_TxSduCfg[CanTpTxSduId].PduRTxSduId, NTFRSLT_OK);
 
         txPtr->State = CANTP_IDLE;
@@ -81,21 +74,16 @@ Std_ReturnType CanTp_Transmit(PduIdType CanTpTxSduId, const PduInfoType* CanTpTx
     {
         // First Frame(FF): [pci + length_msb] [length_lsb] [data1] ... [dataN]
 
-        // byte 0 = pci + length_msb
         canPayload[0] = (uint8)(0x10 | ((txPtr->TotalLength >> 8) & 0x0F));
-        
-        //byte 1 = length_lsb
         canPayload[1] = (uint8)(txPtr->TotalLength & 0xFF);
 
-        // copy data 6 byte data tiếp theo
         memcpy(&canPayload[2], txPtr->TxBuffer, 6);
 
         CanIfTxInfo.SduLength = 8;
         txPtr->SentLength = 6;
         txPtr->State = CANTP_TX_WAIT_FC; //đợi flow control từ node nhận
-        txPtr->Timer_N_Bs = CanTp_TxSduCfg[CanTpTxSduId].N_Bs; //thgian tối đa đợi FC
+        txPtr->Timer_N_Bs = CanTp_TxSduCfg[CanTpTxSduId].N_Bs;
         
-        // gửi FF xuống canif
         CanIf_Transmit(CanTp_TxSduCfg[CanTpTxSduId].CanIfTxPduId, &CanIfTxInfo);
     }
     return E_OK;
