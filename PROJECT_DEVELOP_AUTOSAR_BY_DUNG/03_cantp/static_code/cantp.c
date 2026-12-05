@@ -93,8 +93,6 @@ Std_ReturnType CanTp_Transmit(PduIdType CanTpTxSduId, const PduInfoType* CanTpTx
 
 void CanTp_RxIndication(PduIdType CanTpRxPduId, const PduInfoType* CanTpRxPduPtr)
 {   
-    (void)CanTpRxPduId;
-
     //1. Kiểm tra thông số đầu vào
     if((CanTp_Initialized == FALSE) || (CanTpRxPduPtr == NULL) || (CanTpRxPduPtr->SduLength == 0) || (CanTpRxPduPtr->MetaDataPtr == NULL))
     {
