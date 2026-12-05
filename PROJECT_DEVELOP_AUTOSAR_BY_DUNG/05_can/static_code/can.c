@@ -52,9 +52,9 @@
  * @author  Nguyen Duc Dung
  **********************************************************/
 
-#include "Can.h"
-#include "CanIf.h"             // CanIf_TxConfirmation() – callback lên tầng trên
-#include "Can_Cfg.h"
+#include "can.h"
+#include "canif.h"             // CanIf_TxConfirmation() – callback lên tầng trên
+// #include "can_cfg.h"
 #include "stm32f10x_rcc.h"
 #include "stm32f10x_gpio.h"
 #include "stm32f10x_can.h"
