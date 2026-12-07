@@ -68,7 +68,7 @@
  * CAN_GPIO_PORT : Port GPIO cho chân CAN (GPIOA)
  * CAN_RX_PIN    : PA11 – Chân nhận CAN
  * CAN_TX_PIN    : PA12 – Chân truyền CAN
- * CAN_TX_SLOTS   : Số slot TX (bxCAN có 3 mailbox)
+ * CAN_TX_SLOTS  : Số slot TX (bxCAN có 3 mailbox)
  * ========================================================*/
 #define CAN_PERIPH        CAN1
 #define CAN_GPIO_PORT     GPIOA
